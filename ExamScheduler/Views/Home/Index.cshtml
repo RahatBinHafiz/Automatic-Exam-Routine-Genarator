@@ -1,0 +1,83 @@
+﻿@model ExamScheduler.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-blue)"><i class="bi bi-calendar3"></i></div>
+        <div class="stat-body">
+            <div class="stat-value">@Model.TotalSemesters</div>
+            <div class="stat-label">Semesters</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-green)"><i class="bi bi-book"></i></div>
+        <div class="stat-body">
+            <div class="stat-value">@Model.TotalCourses</div>
+            <div class="stat-label">Courses</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-purple)"><i class="bi bi-people"></i></div>
+        <div class="stat-body">
+            <div class="stat-value">@Model.TotalStudents</div>
+            <div class="stat-label">Students</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-orange)"><i class="bi bi-building"></i></div>
+        <div class="stat-body">
+            <div class="stat-value">@Model.TotalRooms</div>
+            <div class="stat-label">Rooms</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-red)"><i class="bi bi-journal-check"></i></div>
+        <div class="stat-body">
+            <div class="stat-value">@Model.ActiveSessions</div>
+            <div class="stat-label">Active Sessions</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-teal)"><i class="bi bi-table"></i></div>
+        <div class="stat-body">
+            <div class="stat-value">@Model.TotalRoutines</div>
+            <div class="stat-label">Routine Entries</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card-panel">
+            <h6 class="panel-title"><i class="bi bi-lightning-charge-fill me-2 text-warning"></i>Quick Actions</h6>
+            <div class="quick-actions">
+                <a asp-controller="Routine" asp-action="Generate" class="btn btn-primary btn-sm">
+                    <i class="bi bi-magic me-1"></i> Generate Routine
+                </a>
+                <a asp-controller="Semester" asp-action="Create" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-plus me-1"></i> Add Semester
+                </a>
+                <a asp-controller="Course" asp-action="Create" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-plus me-1"></i> Add Course
+                </a>
+                <a asp-controller="Room" asp-action="Create" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-plus me-1"></i> Add Room
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-panel">
+            <h6 class="panel-title"><i class="bi bi-info-circle-fill me-2 text-info"></i>Getting Started</h6>
+            <ol class="getting-started-list">
+                <li>Add <strong>Semesters</strong> (Year + Term)</li>
+                <li>Add <strong>Rooms</strong> and <strong>Time Slots</strong></li>
+                <li>Create an <strong>Exam Session</strong> with date range</li>
+                <li>Use <strong>Generate Routine</strong> to build the schedule</li>
+                <li>Download the <strong>PDF</strong> from Preview</li>
+            </ol>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<ExamScheduler.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="page-header">
+    <h4>Students</h4>
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-lg me-1"></i>Add Student
+    </a>
+</div>
+
+<div class="table-panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var (s, i) in Model.Select((x, i) => (x, i)))
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td><code>@s.StudentId</code></td>
+                    <td><strong>@s.Name</strong></td>
+                    <td>@(s.Email ?? "—")</td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@s.Id" method="post"
+                              class="d-inline" onsubmit="return confirm('Delete this student?')">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-xs btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        No students yet. <a asp-action="Create">Add one</a>.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

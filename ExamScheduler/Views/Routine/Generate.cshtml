@@ -1,0 +1,130 @@
+﻿@using ExamScheduler.Models
+@{
+    ViewData["Title"] = "Generate Exam Routine";
+    var semesters = ViewBag.Semesters as IEnumerable<Semester> ?? new List<Semester>();
+}
+
+<div class="generate-page">
+    <div class="page-header mb-4">
+        <h4><i class="bi bi-magic me-2"></i>Generate Exam Routine</h4>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> <strong>Generation Failed:</strong> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form method="post" asp-action="Generate" id="generateForm">
+        @Html.AntiForgeryToken()
+
+        <div class="wizard-card mb-4">
+            <div class="wizard-step-label">Step 1</div>
+            <h6 class="wizard-card-title">Select Exam Session</h6>
+            <select name="examSessionId" class="form-select" required id="sessionSelect">
+                <option value="">-- Select Session --</option>
+                @foreach (var item in (Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Sessions)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="wizard-card mb-4">
+            <div class="wizard-step-label">Step 2</div>
+            <h6 class="wizard-card-title">Select Semesters to Include</h6>
+            <div class="semester-checkboxes">
+                @foreach (var sem in semesters)
+                {
+                    <label class="semester-check-label" data-sem-id="@sem.Id">
+                        <input type="checkbox" name="selectedSemesterIds" value="@sem.Id" class="sem-checkbox" />
+                        <span class="check-badge">
+                            <span class="badge-year">Y@(sem.Year)T@(sem.Term)</span>
+                            @sem.Name
+                        </span>
+                    </label>
+                }
+            </div>
+        </div>
+
+        <div class="wizard-card mb-4" id="courseEntrySection" style="display:none">
+            <div class="wizard-step-label">Step 3</div>
+            <h6 class="wizard-card-title">Verify Included Courses</h6>
+            <p class="text-muted small mb-3">These courses have been automatically loaded from your database for the selected semesters.</p>
+            
+            <div id="semesterCoursePanels">
+                @foreach (var sem in semesters)
+                {
+                    <div class="course-entry-panel mb-4 semester-panel" id="panel_@sem.Id" style="display: none;">
+                        <div class="course-panel-header">
+                            <span class="sem-badge-header">Year @sem.Year</span>
+                            <strong>@sem.Name</strong>
+                            @if (sem.Year >= 3)
+                            {
+                                <span class="priority-badge text-warning ms-auto">Senior Priority</span>
+                            }
+                        </div>
+                        <div class="course-rows p-3">
+                            @if (sem.Courses != null && sem.Courses.Any())
+                            {
+                                int i = 0;
+                                foreach (var c in sem.Courses)
+                                {
+                                    <div class="course-row d-flex gap-2 mb-2">
+                                        <input type="text" name="courses[@sem.Id][@i][code]" value="@c.Code" class="form-control form-control-sm w-25" readonly />
+                                        <input type="text" name="courses[@sem.Id][@i][name]" value="@c.Name" class="form-control form-control-sm w-75" readonly />
+                                    </div>
+                                    i++;
+                                }
+                            }
+                            else
+                            {
+                                <div class="text-danger small fw-bold">
+                                    <i class="bi bi-x-circle-fill me-1"></i> No courses found! Go to the Courses menu and add courses to this semester first.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-lg" id="generateBtn" disabled>
+                <i class="bi bi-lightning-charge-fill me-2"></i>Generate Routine
+            </button>
+            <a asp-action="Index" class="btn btn-ghost btn-lg">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        const semesterCheckboxes = document.querySelectorAll('.sem-checkbox');
+        const courseEntrySection = document.getElementById('courseEntrySection');
+        const generateBtn = document.getElementById('generateBtn');
+
+        function toggleCoursePanels() {
+            let anyChecked = false;
+            
+            semesterCheckboxes.forEach(cb => {
+                const panel = document.getElementById(`panel_${cb.value}`);
+                if (cb.checked) {
+                    panel.style.display = 'block';
+                    anyChecked = true;
+                } else {
+                    panel.style.display = 'none';
+                }
+            });
+
+            // Show/Hide the whole Step 3 section based on checkboxes
+            courseEntrySection.style.display = anyChecked ? 'block' : 'none';
+            generateBtn.disabled = !anyChecked;
+        }
+
+        // Attach listener to every checkbox
+        semesterCheckboxes.forEach(cb => cb.addEventListener('change', toggleCoursePanels));
+    </script>
+}

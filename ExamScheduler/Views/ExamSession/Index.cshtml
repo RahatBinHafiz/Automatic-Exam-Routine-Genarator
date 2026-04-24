@@ -1,0 +1,46 @@
+﻿@model IEnumerable<ExamScheduler.Models.ExamSession>
+@{
+    ViewData["Title"] = "Exam Sessions";
+}
+
+<div class="page-header">
+    <h4>Exam Sessions</h4>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>New Session</a>
+</div>
+
+<div class="table-panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>#</th><th>Name</th><th>Start</th><th>End</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (s, i) in Model.Select((item, i) => (item, i)))
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td><strong>@s.Name</strong></td>
+                    <td>@s.StartDate.ToString("dd MMM yyyy")</td>
+                    <td>@s.EndDate.ToString("dd MMM yyyy")</td>
+                    <td>
+                        @if (s.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-controller="Routine" asp-action="Preview" asp-route-sessionId="@s.Id" class="btn btn-xs btn-outline-info"><i class="bi bi-eye"></i></a>
+                        <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this session?')">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-xs btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

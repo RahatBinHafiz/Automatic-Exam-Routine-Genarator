@@ -1,0 +1,36 @@
+﻿@model ExamScheduler.Models.Semester
+@{
+    ViewData["Title"] = "New Semester";
+}
+
+<div class="form-panel">
+    <h5 class="mb-4">Add Semester</h5>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. 3rd Year 2nd Semester" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Year" class="form-label"></label>
+                <select asp-for="Year" class="form-select">
+                    <option value="1">Year 1</option>
+                    <option value="2">Year 2</option>
+                    <option value="3">Year 3</option>
+                    <option value="4">Year 4</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Term" class="form-label"></label>
+                <select asp-for="Term" class="form-select">
+                    <option value="1">Term 1</option>
+                    <option value="2">Term 2</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-ghost">Cancel</a>
+    </form>
+</div>

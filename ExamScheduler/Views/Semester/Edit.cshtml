@@ -1,0 +1,39 @@
+﻿@model ExamScheduler.Models.Semester
+@{
+    ViewData["Title"] = "Edit Semester";
+}
+
+<div class="form-panel">
+    <h5 class="mb-4">Edit Semester</h5>
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Year" class="form-label"></label>
+                <select asp-for="Year" class="form-select">
+                    @for (int y = 1; y <= 4; y++)
+                    {
+                        <option value="@y">Year @y</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Term" class="form-label"></label>
+                <select asp-for="Term" class="form-select">
+                    @for (int t = 1; t <= 2; t++)
+                    {
+                        <option value="@t">Term @t</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a asp-action="Index" class="btn btn-ghost">Cancel</a>
+    </form>
+</div>

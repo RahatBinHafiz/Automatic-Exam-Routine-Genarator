@@ -1,0 +1,24 @@
+﻿@model ExamScheduler.Models.Room
+@{
+    ViewData["Title"] = "Add Room";
+}
+<div class="form-panel">
+    <h5 class="mb-4">Add Room</h5>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Room 101" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Building" class="form-label"></label>
+            <input asp-for="Building" class="form-control" placeholder="e.g. Block A" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Capacity" class="form-label"></label>
+            <input asp-for="Capacity" class="form-control" type="number" value="30" />
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-ghost">Cancel</a>
+    </form>
+</div>

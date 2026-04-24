@@ -1,0 +1,33 @@
+﻿@model IEnumerable<ExamScheduler.Models.ExamSession>
+@{
+    ViewData["Title"] = "Exam Routines";
+}
+
+<div class="page-header mb-4">
+    <h4>All Exam Routines</h4>
+    <a asp-action="Generate" class="btn btn-primary btn-sm"><i class="bi bi-magic me-1"></i>Generate New</a>
+</div>
+
+<div class="table-panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>#</th><th>Session</th><th>Period</th><th>Entries</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (s, i) in Model.Select((item, i) => (item, i)))
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td><strong>@s.Name</strong></td>
+                    <td>@s.StartDate.ToString("dd MMM") – @s.EndDate.ToString("dd MMM yyyy")</td>
+                    <td><span class="badge bg-info">@s.ExamRoutines.Count</span></td>
+                    <td>@(s.IsActive? Html.Raw("<span class='badge bg-success'>Active</span>") : Html.Raw("<span class='badge bg-secondary'>Inactive</span>"))</td>
+                    <td>
+                        <a asp-action="Preview" asp-route-sessionId="@s.Id" class="btn btn-xs btn-outline-info"><i class="bi bi-eye me-1"></i>Preview</a>
+                        <a asp-action="DownloadPdf" asp-route-sessionId="@s.Id" class="btn btn-xs btn-outline-danger"><i class="bi bi-file-pdf me-1"></i>PDF</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

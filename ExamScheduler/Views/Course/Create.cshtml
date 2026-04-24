@@ -1,0 +1,73 @@
+﻿@* @model ExamScheduler.Models.Course
+@{
+    ViewData["Title"] = "New Course";
+}
+
+<div class="form-panel">
+    <h5 class="mb-4">Add Course</h5>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label"></label>
+            <input asp-for="Code" class="form-control" placeholder="e.g. CS301" />
+            <span asp-validation-for="Code" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Data Structures" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="SemesterId" class="form-label"></label>
+            <select asp-for="SemesterId" asp-items="ViewBag.Semesters" class="form-select">
+                <option value="">-- Select Semester --</option>
+            </select>
+            <span asp-validation-for="SemesterId" class="text-danger small"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-ghost">Cancel</a>
+    </form>
+</div> *@
+
+@model ExamScheduler.Models.Course
+@{
+    ViewData["Title"] = "New Course";
+}
+
+<div class="form-panel">
+    <h5 class="mb-4">Add Course</h5>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label"></label>
+            <input asp-for="Code" class="form-control" placeholder="e.g. CS301" />
+            <span asp-validation-for="Code" class="text-danger small"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Data Structures" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="SemesterId" class="form-label"></label>
+            <select asp-for="SemesterId" asp-items="ViewBag.Semesters" class="form-select">
+                <option value="">-- Select Semester --</option>
+            </select>
+            <span asp-validation-for="SemesterId" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="TeacherId" class="form-label">Assign Teacher</label>
+            <select asp-for="TeacherId" asp-items="ViewBag.Teachers" class="form-select">
+                <option value="">-- No Teacher Assigned (TBA) --</option>
+            </select>
+            <span asp-validation-for="TeacherId" class="text-danger small"></span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-ghost">Cancel</a>
+    </form>
+</div>

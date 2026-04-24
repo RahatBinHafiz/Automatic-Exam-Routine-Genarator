@@ -1,0 +1,36 @@
+﻿@model IEnumerable<ExamScheduler.Models.Semester>
+@{
+    ViewData["Title"] = "Semesters";
+}
+
+<div class="page-header">
+    <h4>Semesters</h4>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>New Semester</a>
+</div>
+
+<div class="table-panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>#</th><th>Name</th><th>Year</th><th>Term</th><th>Courses</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Select((item, i) => (item, i)))
+            {
+                <tr>
+                    <td>@(s.i + 1)</td>
+                    <td><strong>@s.item.Name</strong></td>
+                    <td><span class="badge bg-primary">Year @s.item.Year</span></td>
+                    <td><span class="badge bg-secondary">Term @s.item.Term</span></td>
+                    <td>@s.item.Courses.Count</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@s.item.Id" class="btn btn-xs btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@s.item.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this semester?')">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-xs btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

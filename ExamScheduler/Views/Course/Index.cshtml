@@ -1,0 +1,73 @@
+﻿@* @model IEnumerable<ExamScheduler.Models.Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="page-header">
+    <h4>Courses</h4>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>New Course</a>
+</div>
+
+<div class="table-panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>#</th><th>Code</th><th>Name</th><th>Semester</th><th>Teacher</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (c, i) in Model.Select((item, i) => (item, i)))
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td><code>@c.Code</code></td>
+                    <td>@c.Name</td>
+                    <td>@c.Semester?.Name</td>
+                    <td>@(c.Teacher?.Name ?? "—")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-xs btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Delete?')">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-xs btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> *@
+
+@model IEnumerable<ExamScheduler.Models.Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="page-header">
+    <h4>Courses</h4>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>New Course</a>
+</div>
+
+<div class="table-panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>#</th><th>Code</th><th>Name</th><th>Semester</th><th>Teacher</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (c, i) in Model.Select((item, i) => (item, i)))
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td><code>@c.Code</code></td>
+                    <td>@c.Name</td>
+                    <td>@c.Semester?.Name</td>
+                    <td>@(c.Teacher?.Name ?? "—")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-xs btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Delete?')">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-xs btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

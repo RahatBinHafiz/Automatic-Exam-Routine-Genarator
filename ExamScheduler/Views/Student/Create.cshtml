@@ -1,0 +1,27 @@
+﻿@model ExamScheduler.Models.Student
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="form-panel">
+    <h5 class="mb-4">Add Student</h5>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="StudentId" class="form-label"></label>
+            <input asp-for="StudentId" class="form-control" placeholder="e.g. CSE-2021-001" />
+            <span asp-validation-for="StudentId" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Alice Rahman" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" type="email" placeholder="e.g. alice@university.edu" />
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-ghost ms-2">Cancel</a>
+    </form>
+</div>
